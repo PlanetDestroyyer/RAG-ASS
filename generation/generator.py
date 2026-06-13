@@ -69,13 +69,16 @@ INSTRUCTIONS:
         seen = set()
         cited_chunk_ids = []
         citation_mapping = {}
+        seen_final_ids = set()
         
         for c in citations_found:
             if c not in seen:
                 seen.add(c)
                 # Verify that the extracted chunk ID is actually in our retrieved chunks
                 if any(rc["chunk_id"] == c for rc in chunks):
-                    cited_chunk_ids.append(c)
+                    if c not in seen_final_ids:
+                        seen_final_ids.add(c)
+                        cited_chunk_ids.append(c)
                     citation_mapping[c] = c
                 else:
                     # Fallback mapping: if doc_id matches but chunk suffix differs,
@@ -86,7 +89,9 @@ INSTRUCTIONS:
                         matched_rc = next((rc for rc in chunks if rc["doc_id"] == doc_id), None)
                         if matched_rc:
                             correct_id = matched_rc["chunk_id"]
-                            cited_chunk_ids.append(correct_id)
+                            if correct_id not in seen_final_ids:
+                                seen_final_ids.add(correct_id)
+                                cited_chunk_ids.append(correct_id)
                             citation_mapping[c] = correct_id
                             
         # Correct and format all citations in the generated answer text.
