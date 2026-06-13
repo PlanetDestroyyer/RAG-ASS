@@ -33,12 +33,12 @@ A custom, robust Retrieval-Augmented Generation (RAG) assistant designed for a s
                              /         \
                             v           v
              +--------------+------+  +---------------------+
-             | Fallback: Suggest   |  |   Gemini Generator  | <--- [generator.py]
+             | Fallback: Suggest   |  |   Ollama Generator  | <--- [generator.py]
              | Top 2-3 Closest Docs|  +----------+----------+
              +--------------+------+             |
                             \                    v
                              \        +----------+----------+
-                              \-----> |    JSON Query Log   | <--- [api/main.py] (Audit-lite)
+                              \------> |    JSON Query Log   | <--- [api/main.py] (Audit-lite)
                                       +---------------------+
 ```
 
@@ -70,7 +70,7 @@ pharma-dms-rag/
 ├── retrieval/
 │   └── retriever.py               # pgvector similarity search
 ├── generation/
-│   └── generator.py               # Grounded answer generation using Gemini API
+│   └── generator.py               # Grounded answer generation using local Ollama API
 ├── api/
 │   └── main.py                    # FastAPI application
 ├── evaluation/
@@ -130,7 +130,7 @@ When a query is received by the `POST /query` endpoint:
 2. A SQL query resolves the list of matching `doc_ids` based on status (`Approved`) and active version (highest `effective_date` grouped by title and submodule).
 3. Chunks are queried with pgvector cosine distance (`<=>`), matching only chunks belonging to the valid `doc_ids`.
 4. If the closest chunk's distance exceeds **0.45**, the system refuses and triggers a fallback query that locates the top 3 closest documents across all versions/statuses.
-5. If the closest chunk is within 0.45, context is compiled and sent to the Gemini API (`gemini-1.5-flash`) along with strict grounding instructions.
+5. If the closest chunk is within 0.45, context is compiled and sent to the local Ollama Chat API (`llama3.1:8b`) along with strict grounding instructions.
 6. The answer is parsed to map citations and log the transaction in `query_log`.
 
 ---
