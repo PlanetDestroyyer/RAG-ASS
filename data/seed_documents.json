@@ -1,0 +1,212 @@
+[
+  {
+    "doc_id": "MBR-PRD-001",
+    "title": "Paracetamol 500mg MBR",
+    "module": "Production",
+    "submodule": "MBR",
+    "version": "v1",
+    "status": "Obsolete",
+    "effective_date": "2024-01-01",
+    "content": "Master Batch Record - Paracetamol 500mg Tablet\nDocument Number: MBR-PRD-001 | Version: v1 | Status: Obsolete\nEffective Date: 2024-01-01 | Department: Production\n\n1. Batch Overview & Recipe Formulation\nProduct Name: Paracetamol 500mg Tablet. Active Pharmaceutical Ingredient: Paracetamol BP/USP. Target Batch Size: 100 kg. Dosage Form: Oral Solid Dosage (Tablet).\nIngredients list:\n- Paracetamol API: 83.33 kg\n- Maize Starch (binder): 10.00 kg\n- Lactose Monohydrate (diluent): 6.00 kg\n- Polyvinylpyrrolidone (PVP K-30): 0.67 kg\nTotal formulation weight is 100 kg.\n\n2. Step-by-Step Manufacturing Instructions\nStep 1: Sifting and Material Verification\nPerform line clearance check according to SOP-PRD-031. Ensure previous batch remnants are fully cleared. Inspect sifting room humidity and room temperature.\nVerify raw materials against the batch formula. Ensure GRN status is 'Approved'. Pass Paracetamol API and Maize Starch through a 30-mesh vibratory sieve manually.\nCritical Process Parameter (CPP): Check sieve mesh integrity visually before and after sifting. Record status. If mesh damage is observed, quarantine material.\n\nStep 2: Dry Mixing and Wet Granulation\nCharge the sifted Paracetamol API and Starch into the Rapid Mixer Granulator (RMG-100).\nMix the dry powders for 10 minutes at an impeller speed of 100 RPM with the chopper off.\nPrepare the binder solution by dissolving Polyvinylpyrrolidone (PVP K-30) in water.\nSlowly add binder solution into the RMG over 5 minutes while running the impeller at 100 RPM and chopper at 1000 RPM.\nKnead the wet mass for an additional 2 minutes under the same parameters.\nIn-Process Control (IPC): Perform wet mass visual verification and measure Loss on Drying (LOD). The LOD must be NMT 3.0%.\n\nStep 3: Drying and Milling\nTransfer wet granules to the Tray Dryer. Dry the wet mass at a temperature of 50\u00b0C (CPP limit: 50\u00b0C \u00b1 5\u00b0C).\nMonitor product temperature. Dry until the final moisture content is within specification.\nIPC: Sample granules after 120 minutes of drying. Test LOD at 105\u00b0C using moisture analyzer. The LOD must be NMT 2.0%."
+  },
+  {
+    "doc_id": "MBR-PRD-001",
+    "title": "Paracetamol 500mg MBR",
+    "module": "Production",
+    "submodule": "MBR",
+    "version": "v2",
+    "status": "Approved",
+    "effective_date": "2025-06-01",
+    "content": "Master Batch Record - Paracetamol 500mg Tablet\nDocument Number: MBR-PRD-001 | Version: v2 | Status: Approved\nEffective Date: 2025-06-01 | Department: Production\n\n1. Batch Overview & Recipe Formulation\nProduct Name: Paracetamol 500mg Tablet. Active Pharmaceutical Ingredient: Paracetamol BP/USP. Target Batch Size: 100 kg. Dosage Form: Oral Solid Dosage (Tablet).\nIngredients list:\n- Paracetamol API: 83.33 kg (83.33% w/w)\n- Microcrystalline Cellulose (MCC) pH 102: 10.00 kg (10.00% w/w)\n- Maize Starch (binder): 5.00 kg (5.00% w/w)\n- Polyvinylpyrrolidone (PVP K-30): 1.00 kg (1.00% w/w)\n- Magnesium Stearate (lubricant): 0.67 kg (0.67% w/w)\nTotal formulation weight is 100 kg.\n\n2. Step-by-Step Manufacturing Instructions\nStep 1: Sifting and Material Verification\nPerform line clearance check according to SOP-PRD-031. Ensure previous batch remnants are fully cleared. Inspect sifting room humidity (limits: NMT 45% RH) and room temperature (limits: 22\u00b0C \u00b1 2\u00b0C).\nVerify raw materials against the batch formula. Ensure GRN status is 'Approved'. Pass Paracetamol API and Microcrystalline Cellulose (MCC) through a 40-mesh vibratory sieve (Sieve ID: SV-04).\nCritical Process Parameter (CPP): Check sieve mesh integrity visually and physically before and after sifting. Record status as 'Intact'. If mesh damage is observed, quarantine material immediately and raise a deviation report.\n\nStep 2: Dry Mixing and Wet Granulation\nCharge the sifted Paracetamol API and MCC into the Rapid Mixer Granulator (RMG-100).\nMix the dry powders for 10 minutes at an impeller speed of 100 RPM with the chopper off.\nPrepare the binder solution by dissolving Polyvinylpyrrolidone (PVP K-30) in purified water (ratio 1:5) at 60\u00b0C.\nSlowly add binder solution into the RMG over 3 minutes while running the impeller at 150 RPM (CPP limit: 150 RPM \u00b1 10) and chopper at 1500 RPM (CPP limit: 1500 RPM \u00b1 50).\nKnead the wet mass for an additional 2 minutes under the same parameters to achieve optimal granules endpoint.\nIn-Process Control (IPC): Perform wet mass visual verification and measure Loss on Drying (LOD). The LOD must be NMT 2.0% (target 1.8%).\n\nStep 3: Drying and Milling\nTransfer wet granules to the Fluid Bed Dryer (FBD-02) bowl. Dry the wet mass at an inlet air temperature of 60\u00b0C (CPP limit: 60\u00b0C \u00b1 5\u00b0C).\nMonitor exhaust air temperature (NMT 45\u00b0C) and product temperature. Dry until the final moisture content is within specification.\nIPC: Sample granules after 30 minutes of drying. Test LOD at 105\u00b0C using moisture analyzer. The LOD must be NMT 1.5%.\nMill the dried granules using a multi-mill equipped with a 1.5 mm screen at medium speed."
+  },
+  {
+    "doc_id": "MBR-PRD-002",
+    "title": "Amoxicillin 250mg MBR",
+    "module": "Production",
+    "submodule": "MBR",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2025-01-15",
+    "content": "Master Batch Record - Amoxicillin 250mg Capsule\nDocument Number: MBR-PRD-002 | Version: v1 | Status: Approved\nEffective Date: 2025-01-15 | Department: Production\n\n1. Batch Overview & Recipe Formulation\nProduct Name: Amoxicillin 250mg Capsule. Active Pharmaceutical Ingredient: Amoxicillin Trihydrate. Target Batch Size: 80 kg. Dosage Form: Oral Solid Dosage (Hard Gelatin Capsule).\nIngredients list:\n- Amoxicillin Trihydrate API: 65.00 kg\n- Lactose Monohydrate (diluent): 14.20 kg\n- Magnesium Stearate (lubricant): 0.80 kg\nTotal formulation weight is 80 kg.\n\n2. Step-by-Step Manufacturing Instructions\nStep 1: Blending and Material Issue\nPerform line clearance check. Sift the Amoxicillin Trihydrate and Lactose Monohydrate through a 30-mesh sieve (Sieve ID: SV-02).\nLoad the sifted Amoxicillin Trihydrate and Magnesium Stearate into a double cone blender (Blender ID: BL-05).\nBlend for 20 minutes at a rotation speed of 18 RPM.\nCritical Process Parameter (CPP): Blender speed must be maintained at 18 RPM \u00b1 2 RPM. Blending time must be 20 minutes \u00b1 1 minute.\nIn-Process Control (IPC): Sample the blend from 10 different locations. Perform Blend Uniformity Assay (acceptance limits: 98.0% to 102.0% with RSD NMT 5.0%).\n\nStep 2: Capsule Filling\nClean and set up the automatic capsule filling machine (AFM-01) with Size 1 capsule capsules.\nLoad empty capsule shells into the hopper. Set machine parameters for filling speed and compaction force.\nRun the automatic capsule filling machine at a target speed of 400 capsules per minute (CPP limit: 400 cpm \u00b1 50 cpm).\nIPC: Check average weight of filled capsules. Take a sample of 20 capsules every 30 minutes and weigh. Acceptance criteria: average weight 350mg \u00b1 5% (limits: 332.5mg to 367.5mg). Perform lock length verification and visual inspection for defects."
+  },
+  {
+    "doc_id": "BMR-PRD-BATCH-220",
+    "title": "Paracetamol Batch 220 BMR",
+    "module": "Production",
+    "submodule": "BMR",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-03-01",
+    "content": "Batch Manufacturing Record (BMR) - Paracetamol 500mg Tablet\nBatch Number: BATCH-220 | MBR Reference: MBR-PRD-001 v2\nManufacturing Date: 2026-03-01 | Facility: Solid Orals Block, Line 3\n\n1. Batch Identification & Execution Summary\nThis document records the actual batch execution details for the manufacture of Paracetamol 500mg Tablets, Batch No: BATCH-220. The target yield is 200,000 tablets (100 kg).\n\n2. Execution Log of Process Stages\nStage 1: Raw Material Dispensing and Sifting\n- Dispensing: All materials were dispensed from quarantine to warehouse stock after verifying GRN-2026-045.\n- Sifting: Executed Step 1 on 2026-03-01 at 09:30 AM by Operator John Doe. Sifted Paracetamol API and MCC through a 40-mesh sieve (Sieve ID: SV-04).\n- Critical Parameter Check: Sieve mesh integrity was checked visually and physically before sifting and after completion. Sieve status: INTACT. Verified by QA Inspector.\n\nStage 2: Dry Mixing and Wet Granulation\n- Dry Mixing: Charged Paracetamol API and MCC into Rapid Mixer Granulator (RMG-100). Dry mixed for 10 minutes at 100 RPM.\n- Wet Granulation: Prepared binder solution of PVP K-30 in purified water. Added binder solution over 3 minutes.\n- Impeller Speed: Maintained at 152 RPM (within limit 150 RPM \u00b1 10).\n- Chopper Speed: Maintained at 1510 RPM (within limit 1500 RPM \u00b1 50).\n- Kneading: Kneaded mass for 2 minutes.\n- IPC Check: Wet mass endpoint achieved. Loss on Drying (LOD) achieved was 1.8% (within limit NMT 2.0%). Verified by Operator.\n\nStage 3: Drying and Milling\n- Drying: Loaded wet granules into Fluid Bed Dryer (FBD-02). Dried granules at an inlet air temperature of 59\u00b0C (within limit 60\u00b0C \u00b1 5\u00b0C).\n- IPC Check: Drying process completed in 35 minutes. Sample tested for final moisture content. Final dried granules LOD was 1.2% (within limit NMT 1.5%). Verified by supervisor."
+  },
+  {
+    "doc_id": "BMR-PRD-BATCH-221",
+    "title": "Amoxicillin Batch 221 BMR",
+    "module": "Production",
+    "submodule": "BMR",
+    "version": "v1",
+    "status": "Draft",
+    "effective_date": "2026-06-01",
+    "content": "Batch Manufacturing Record (BMR) - Amoxicillin 250mg Capsule\nBatch Number: BATCH-221 | MBR Reference: MBR-PRD-002 v1\nManufacturing Date: 2026-06-01 | Current Status: Executing Blending (DRAFT)\n\n1. Batch Identification & Execution Summary\nThis BMR records the ongoing manufacturing logs for Amoxicillin 250mg Capsules, Batch No: BATCH-221. The target yield is 228,000 capsules (80 kg).\n\n2. Execution Log of Process Stages\nStage 1: Raw Material Verification and Dispensing\n- Material Dispensing: Active pharmaceutical ingredient Amoxicillin Trihydrate (Lot: GRN-2026-047, status: Draft) was dispensed. Lactose Monohydrate and Magnesium Stearate were verified against batch requirements.\n- Sifting: Operator sifted materials through a 30-mesh sieve (SV-02). Verified sieve status: INTACT.\n\nStage 2: Lubrication and Blending\n- Charging: Loaded Amoxicillin Trihydrate and Magnesium Stearate into double cone blender (BL-05).\n- Blending Speed: Set blender speed to 18 RPM. Timer set to 20 minutes.\n- Blender Execution: Blender run completed. Record shows rotation speed was stable at 18 RPM.\n- IPC Check: Sampled blend from 10 locations. Blend uniformity assay result was 99.5% with RSD 3.2% (within limits: 98.0%-102.0%, RSD NMT 5.0%). Verified by QA Analyst.\n\nStage 3: Capsule Filling\n- AFM-01 Setup: Capsule filling machine AFM-01 cleanup in progress. Machine setup parameters undergoing line clearance checks.\n- Capsule Filling Process: Not started."
+  },
+  {
+    "doc_id": "SOP-PRD-014",
+    "title": "Granulator Setup SOP",
+    "module": "Production",
+    "submodule": "SOP",
+    "version": "v1",
+    "status": "Obsolete",
+    "effective_date": "2023-05-01",
+    "content": "Standard Operating Procedure for Granulator Setup and Cleaning\nDocument Number: SOP-PRD-014 | Version: v1 | Status: Obsolete\nEffective Date: 2023-05-01 | Department: Production\n\n1. Objective & Scope\nThis SOP describes the setup and cleaning operations for the old Rapid Mixer Granulator. It applies to all operators in the oral solid dosage block.\n\n2. Assembly and Setup Instructions\n- Mount the main impeller onto the central drive shaft first. Ensure it seats correctly.\n- Mount the chopper assembly next.\n- Tighten both the impeller and chopper locknuts using a standard hand wrench until tight.\n- Verify that the electrical power source is connected. Turn on the main isolator.\n- Run the empty machine for 1 minute to check for abnormal noise or vibration. Record results in the equipment logbook.\n\n3. Cleaning Instructions\n- Shutdown and isolate the machine. Post a 'Cleaning in Progress' sign.\n- Clean the granulator bowl using cold tap water. Use a scrubbing brush to remove sticky residue.\n- Wash the chopper blade and impeller with cold water.\n- Wipe down the exterior surfaces of the machine with a damp cloth.\n- Dry the bowl and contact parts with a lint-free cloth. Perform visual inspection for cleanliness."
+  },
+  {
+    "doc_id": "SOP-PRD-014",
+    "title": "Granulator Setup SOP",
+    "module": "Production",
+    "submodule": "SOP",
+    "version": "v2",
+    "status": "Approved",
+    "effective_date": "2025-08-10",
+    "content": "Standard Operating Procedure for Rapid Mixer Granulator (RMG) Setup and Cleaning\nDocument Number: SOP-PRD-014 | Version: v2 | Status: Approved\nEffective Date: 2025-08-10 | Department: Production\n\n1. Purpose and Scope\nThis procedure details the step-by-step setup, verification, and cleaning protocols for the Rapid Mixer Granulator (RMG-100) to ensure compliance with cGMP standards and prevent product contamination.\n\n2. Assembly and Setup Procedure\n- Line Clearance Check: Before setup, verify that the RMG room is clean and has a signed 'Line Clearance' tag from the QA inspector (as per SOP-PRD-031).\n- Mounting the Impeller: Install the main impeller onto the drive shaft. Ensure the locking pin is fully engaged.\n- Mounting the Chopper: Slide the chopper blade onto the chopper shaft.\n- Torque Application: Torque both the impeller locknut and the chopper nut to exactly 45 Nm using a calibrated torque wrench. Record the torque value in the batch record.\n- Safety Switch Verification: Inspect the lid limit switch and the discharge valve limit switch to verify functionality. If safety switches are bypassed, do not operate the machine.\n- Integrity Test: Secure the lid. Run the empty machine for 2 minutes at 50 RPM to check mechanical integrity and verify that there is no friction or scraping noise.\n\n3. Cleaning Procedure (A-type Cleaning)\n- Isolate the electrical power supply and perform Lockout/Tagout (LOTO).\n- Wash the bowl, impeller, and chopper with a 2% Teepol detergent solution in hot purified water.\n- Rinse all contact parts thoroughly with hot purified water until no foam is present.\n- Dry contact parts using clean, dry compressed air.\n- Perform QA Swab Test: Rub the swab across the discharge port, chopper shaft, and impeller blades. Analyze the swab for detergent residues and active ingredients."
+  },
+  {
+    "doc_id": "SOP-PRD-020",
+    "title": "Compression Operation SOP",
+    "module": "Production",
+    "submodule": "SOP",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2025-09-01",
+    "content": "Standard Operating Procedure for Tablet Compression Machine Operation\nDocument Number: SOP-PRD-020 | Version: v1 | Status: Approved\nEffective Date: 2025-09-01 | Department: Production\n\n1. Purpose and Scope\nThis document defines the instructions for operating the rotary tablet compression machine (CP-45) to ensure consistent tablet quality parameters (weight, thickness, and hardness).\n\n2. Pre-operation Setup\n- Verify that the compression room has undergone Line Clearance and is clean.\n- Ensure the upper and lower punches, along with the dies, are installed correctly. Use calibrated tools.\n- Set initial fill depth controls to match the target tablet weight of 500mg.\n- Fill the hopper with the approved, lubricated blend.\n- Start the machine in jog mode (manual rotation) to collect initial sample tablets. Check tablet weight, thickness, and hardness. Adjust compression rollers if necessary.\n\n3. Routine Operation & In-Process Checks\nOnce parameters are locked, switch to automatic run mode. Perform the following checks:\n- Weight Variation Test: Collect 10 tablets every 30 minutes. Weigh them together and calculate the average. Individual weight must be within 500mg \u00b1 5% (limits: 475mg to 525mg).\n- Hardness Test: Test the hardness of 5 tablets every 60 minutes using the digital hardness tester. The acceptable hardness limit is 8 to 12 kp.\n- Thickness Test: Measure thickness of 5 tablets using a vernier caliper. Limits: 4.5mm \u00b1 0.2mm.\n- Friability Test: Measure friability of 10 tablets every 2 hours using the friabilator. The friability must be NMT 0.8% weight loss."
+  },
+  {
+    "doc_id": "SOP-PRD-031",
+    "title": "Line Clearance SOP",
+    "module": "Production",
+    "submodule": "SOP",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2025-10-01",
+    "content": "Standard Operating Procedure for Production Line Clearance\nDocument Number: SOP-PRD-031 | Version: v1 | Status: Approved\nEffective Date: 2025-10-01 | Department: Quality Assurance / Production\n\n1. Purpose\nThis procedure defines the line clearance protocols to be performed before starting any manufacturing operation (dispensing, sifting, granulation, blending, compression, or packaging) to prevent product mix-ups, cross-contamination, and labeling errors.\n\n2. Procedure\n- Clearance Process: Remove all materials, labels, batch records (BMRs), and containers from the previous batch.\n- Cleaning Check: Verify that the equipment and room have been cleaned according to the relevant SOP. Contact parts must be visually clean with a signed 'Cleaned' tag.\n- Environment Check: Measure and record the ambient temperature (limit: 22\u00b0C \u00b1 2\u00b0C) and relative humidity. Ensure relative humidity is below 45% for effervescent tablets.\n- Final Inspection: A QA inspector must walk through the room and perform a visual check.\n- Authorization: The QA inspector will sign the 'Line Clearance Checklist' and hand over the room. No manufacturing stage can start without an approved line clearance tag."
+  },
+  {
+    "doc_id": "SOP-PRD-005",
+    "title": "Blender Operation SOP",
+    "module": "Production",
+    "submodule": "SOP",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2025-03-01",
+    "content": "Standard Operating Procedure for Double Cone Blender Operation\nDocument Number: SOP-PRD-005 | Version: v1 | Status: Approved\nEffective Date: 2025-03-01 | Department: Production\n\n1. Purpose and Scope\nThis procedure describes the operating and safety instructions for the double cone blender (BL-05) to ensure uniform blending of pharmaceutical powder recipes.\n\n2. Blender Operation Steps\n- Line Clearance: Verify the sifting and granulating stages are complete and the area has been cleared.\n- Loading: Load the dry granules and active ingredients into the blender through the charging port. Do not exceed the maximum fill level.\n- Sealing: Close the charging port lid. Secure and tighten all locking clamps.\n- Parameters: Set the rotation speed control to exactly 18 RPM. Set the timer to 20 minutes.\n- Blending: Turn the main switch to 'ON'. Ensure the safety cage is closed. Start the blender.\n- Unloading: Allow the blender to stop. Open safety cage, rotate blender manually to the discharge position, and discharge granules into clean containers.\n\n3. Safety Precautions\n- Ensure the safety cage is closed before starting the blender. The limit switch will prevent rotation if the cage is open.\n- Never bypass the safety cage limit switch. Do not attempt to open the cage while the blender is rotating."
+  },
+  {
+    "doc_id": "DEV-2026-001",
+    "title": "Hardness OOS Deviation",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-04-10",
+    "content": "Deviation Report: DEV-2026-001\nTitle: Out of Specification (OOS) for Tablet Hardness | Classification: Major\nOccurred Date: 2026-04-10 | Status: Closed | Department: Quality Assurance\n\n1. Description of Event\nDuring the compression of Paracetamol Batch 218 on 2026-04-10, the in-process quality control tests showed that the average tablet hardness dropped to 6.2 kp. This is out of specification (OOS), as the tablet compression SOP-PRD-020 mandates a hardness limit of 8.0 to 12.0 kp.\n\n2. Investigation and Root Cause Analysis\nAn investigation was initiated by the Production team. A review of the machine parameters revealed that the operator had increased the tablet compression speed from 20 rpm to 30 rpm to speed up production. However, they did not increase the compaction force accordingly.\nRoot Cause: The elevated machine speed resulted in insufficient dwell time (the duration the punch exerts pressure on the powder mix), leading to weak tablet bonding and lower hardness values.\n\n3. Impact Assessment and Immediate Containment Action\nThe tablets produced during the high-speed run showed an elevated friability of 1.4% (limit: NMT 0.8%), meaning they would chip during packaging. All affected tablets (approx. 50 kg) were immediately quarantined. The compression machine was stopped, and the speed was set back to 20 rpm. The batch is currently held under quarantine for sorting or disposal."
+  },
+  {
+    "doc_id": "DEV-2026-002",
+    "title": "Blend Uniformity Failure",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-05-02",
+    "content": "Deviation Report: DEV-2026-002\nTitle: Blend Uniformity Failure for Amoxicillin Batch 219 | Classification: Critical\nOccurred Date: 2026-05-02 | Status: Closed | Department: Quality Assurance\n\n1. Description of Event\nDuring quality control testing of Amoxicillin Batch 219 blend on 2026-05-02, the blend uniformity assay results showed a Relative Standard Deviation (RSD) of 7.2%. This exceeds the acceptable in-process control limit of RSD NMT 5.0% specified in MBR-PRD-002.\n\n2. Investigation and Root Cause Analysis\nA QA investigation was conducted in the blending area. The logbooks showed that the operator loaded 88 kg of material into the double cone blender (BL-05) instead of the validated batch size of 80 kg. This represents 110% of the blender's working volume.\nRoot Cause: The overloading of the blender restricted particle movement and did not leave enough head-space for convection and shear blending. As a result, the active ingredient Amoxicillin API did not distribute uniformly.\n\n3. Impact and Corrective Action\nBecause blend uniformity is critical for capsule dose consistency, the batch could not proceed to capsule filling. The entire 88 kg batch was rejected and sent to the waste disposal facility. A deviation link was established to create CAPA-2026-002."
+  },
+  {
+    "doc_id": "DEV-2026-003",
+    "title": "Temperature Excursion",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "version": "v1",
+    "status": "Draft",
+    "effective_date": "2026-06-05",
+    "content": "Deviation Report: DEV-2026-003\nTitle: Temperature Excursion in Fluid Bed Dryer | Classification: Major (DRAFT)\nOccurred Date: 2026-06-05 | Status: Under Investigation | Department: Quality\n\n1. Description of Event\nDuring the drying stage of Paracetamol Batch 222 in FBD-02 on 2026-06-05, the inlet air temperature rose to 72\u00b0C. This exceeds the approved MBR limit of 60\u00b0C \u00b1 5\u00b0C (acceptable range: 55\u00b0C to 65\u00b0C) for a duration of 15 minutes.\n\n2. Investigation & Root Cause Analysis\nThe operator noticed the temperature alarm and manually shut down the steam heating valve. An engineering technician inspected the system and discovered that the temperature controller sensor was faulty. It was transmitting a reading that was 15\u00b0C lower than the actual temperature.\nRoot Cause: Sensor failure caused the automatic control loop to keep the steam valve fully open.\n\n3. Impact Assessment (Ongoing)\nParacetamol API is known to be heat-sensitive at elevated temperatures over prolonged periods. Samples have been sent to the QC laboratory for assay verification and degradation impurities analysis. The batch is currently quarantined."
+  },
+  {
+    "doc_id": "CAPA-2026-001",
+    "title": "CAPA for Hardness OOS",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-04-20",
+    "content": "Corrective and Preventive Action (CAPA) Report: CAPA-2026-001\nTitle: CAPA for Tablet Hardness OOS | Related Deviation: DEV-2026-001\nEffective Date: 2026-04-20 | Status: Implemented | Department: Quality Assurance\n\n1. Root Cause Summary\nThe root cause for the hardness OOS in DEV-2026-001 was determined to be an unauthorized increase in tablet compression machine speed from 20 rpm to 30 rpm. This reduced the compression dwell time, leading to poor tablet binding.\n\n2. Action Plan and Implementation Logs\nThe CAPA plan was approved on 2026-04-15 with the following actions:\n- Action 1: Lock compression machine speed controls. Install a password protection system on the CP-45 control panel to restrict speed parameters above 20 rpm unless authorized by a supervisor.\n- Action 2: Revise the Tablet Compression SOP-PRD-020. Update the document to explicitly state the maximum speed limits (20 rpm) and specify the corresponding compaction force limits.\n- Action 3: Conduct operator training. Train all compression technicians on the physical impact of compression speed on dwell time, compaction force, and tablet hardness. Keep training logs.\n\n3. Verification\nVerification checks confirm that the password lock has been installed, SOP-PRD-020 has been updated, and training records for 12 operators have been signed off. CAPA is closed."
+  },
+  {
+    "doc_id": "CAPA-2026-002",
+    "title": "CAPA for Blend Failure",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-05-15",
+    "content": "Corrective and Preventive Action (CAPA) Report: CAPA-2026-002\nTitle: CAPA for Blend Uniformity Failure | Related Deviation: DEV-2026-002\nEffective Date: 2026-05-15 | Status: Open | Department: Quality Assurance\n\n1. Root Cause Summary\nThe root cause for the blend uniformity failure in DEV-2026-002 was the overloading of the double cone blender (BL-05) to 88 kg (110% of validated working capacity), which restricted convective powder mixing.\n\n2. Action Plan and Tasks\nThe following CAPA tasks are scheduled to prevent recurrence:\n- Task 1: Revise MBR-PRD-002 for Amoxicillin. Update the recipe to restrict the maximum double cone blender charge weight to 80 kg (which represents 80% of the blender's working volume).\n- Task 2: Install Blender Level Sensor. Place an automatic load-cell based weight verification and proximity sensor in the blender bowl to disable rotation if the loading exceeds 80 kg.\n- Task 3: Update Blender SOP-PRD-005. Add a mandatory step in the SOP requiring the operator to verify and record the loading weight in the batch record, verified by a supervisor.\n\n3. Due Date\nThe target due date for completing all tasks is 2026-07-30. Implementation status is monitored weekly by QA."
+  },
+  {
+    "doc_id": "GRN-2026-045",
+    "title": "API Paracetamol Incoming",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-03-10",
+    "content": "Goods Receipt Note (GRN): GRN-2026-045\nMaterial Name: Paracetamol API | Material Code: M-101 | Received Qty: 500 kg\nReceived Date: 2026-03-10 | Status: Approved | Vendor: Mallinckrodt Chemical\n\n1. Incoming Materials Inspection\nThe shipment of 500 kg of Paracetamol API was received in 20 fiber drums of 25 kg each. The warehouse technician verified that all container seals were intact and labels matched the purchase order.\n\n2. QC Testing and Certificate of Analysis (CoA)\nA composite sample was drawn by the QC department and tested according to USP standards:\n- Physical Appearance: White, odorless crystalline powder. (Conforms)\n- Assay value: 99.8% (Specification: 98.0% to 101.0% on dried basis).\n- Loss on Drying: 0.15% (Specification: NMT 0.5%).\n- Heavy Metals: Less than 10 ppm. (Conforms)\nThe CoA was checked, verified, and signed off by the Quality Control laboratory.\n\n3. Quality Status & Storage\nBased on the analytical results, the material is approved for production. The containers have been tagged with 'Approved' labels and released to Warehouse Room A (Controlled Temperature: 20\u00b0C - 25\u00b0C). Lot number is GRN-2026-045."
+  },
+  {
+    "doc_id": "GRN-2026-046",
+    "title": "Excipient MCC Incoming",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-03-12",
+    "content": "Goods Receipt Note (GRN): GRN-2026-046\nMaterial Name: Microcrystalline Cellulose (MCC) pH 102 | Material Code: M-203\nReceived Qty: 1000 kg | Received Date: 2026-03-12 | Status: Approved\n\n1. Shipment Verification\nReceived 40 bags of 25 kg each of Microcrystalline Cellulose pH 102 from supplier FMC Biopolymer. Drums and packaging were inspected for leakage. All packaging is intact.\n\n2. Quality Control Results\nThe QC department sampled and evaluated the excipient material:\n- Loss on Drying: Tested at 105\u00b0C for 3 hours. Result is 4.1% (Specification: NMT 5.0%).\n- Particle Size Distribution: Checked via sieve analysis. Conforms to pH 102 grade.\n- Heavy Metals: Less than 10 ppm. (Conforms)\n- Microbial Limits: Total aerobic microbial count is 50 cfu/g (limit: NMT 1000 cfu/g).\nThe COA has been verified against raw material specifications.\n\n3. Release Details\nThe material is approved for manufacturing. It is stored in Warehouse Room B. Lot number is GRN-2026-046."
+  },
+  {
+    "doc_id": "GRN-2026-047",
+    "title": "API Amoxicillin Incoming",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "version": "v1",
+    "status": "Draft",
+    "effective_date": "2026-06-08",
+    "content": "Goods Receipt Note (GRN): GRN-2026-047\nMaterial Name: Amoxicillin Trihydrate API | Material Code: M-102 | Received Qty: 300 kg\nReceived Date: 2026-06-08 | Status: Under Testing (DRAFT) | Supplier: DSM Sinochem\n\n1. Shipment Verification\nReceived 12 drums of 25 kg each of Amoxicillin Trihydrate API. Containers were transferred to the quarantine area for sampling.\n\n2. QC Analysis (In Progress)\nSamples were drawn on 2026-06-09:\n- Chemical Assay: Initial HPLC assay result is 98.5% (Specification: 97.5% to 102.0%).\n- Loss on Drying: 12.8% (Specification: 11.5% to 14.5%).\n- Microbiology Testing: Awaiting results for sterility, endotoxins, and total bioburden. The incubation period for sterility is 7 days.\n\n3. Warehouse Status\nThe material is currently held under Quarantine status in the Warehouse quarantine room. Drums are tagged with yellow 'Quarantine' labels. Release pending QC release authorization."
+  },
+  {
+    "doc_id": "STK-2026-011",
+    "title": "API Issue to Production",
+    "module": "Inventory",
+    "submodule": "StockMove",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-03-15",
+    "content": "Stock Movement Record: STK-2026-011\nTransaction Type: Issue to Production | Date: 2026-03-15 | Status: Approved\nFrom Location: Warehouse Room A | To Location: Production Dispensing Area\n\n1. Transaction Overview\nThis record documents the physical transfer and issue of active pharmaceutical ingredients from the warehouse inventory to the production dispensing area for batch execution.\n\n2. Material Issue Logs\n- Material: Paracetamol API\n- Material Code: M-101\n- Quantity Issued: 100 kg (4 drums of 25 kg each)\n- Batch Reference: Issued for Paracetamol Batch 220 (BMR: BMR-PRD-BATCH-220)\n- Lot Number: GRN-2026-045 (Supplier Lot: MAL-PAR-9921)\n- Authorized by: Warehouse Manager, John Smith\n\n3. Quality Check\nBefore dispatching the material, the warehouse technician verified that the containers were tagged with green 'Approved' labels, and the lot number matched the BMR issue request. Temperature log of warehouse: 22.4\u00b0C. Cleanliness check of transport pallets was completed."
+  },
+  {
+    "doc_id": "STK-2026-012",
+    "title": "Finished Goods Dispatch",
+    "module": "Inventory",
+    "submodule": "StockMove",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-04-05",
+    "content": "Stock Movement Record: STK-2026-012\nTransaction Type: Finished Goods Dispatch | Date: 2026-04-05 | Status: Approved\nFrom Location: Finished Goods Warehouse | To Location: Distributor (PharmaCare Ltd)\n\n1. Transaction Overview\nThis stock movement record covers the dispatch of finished pharmaceutical products from the warehouse inventory to the external distributor.\n\n2. Dispatch Logs\n- Material: Paracetamol 500mg Tablets\n- Quantity Dispatched: 180,000 tablets (equivalent to 18 boxes of 10,000 tablets each)\n- Batch Reference: Batch BATCH-218 (manufactured under MBR-PRD-001 v2)\n- Shipment Temperature: Maintained at 22\u00b0C (monitored via USB data logger)\n- Bill of Lading / Invoice Ref: INV-2026-9912\n- Authorized by: Logistics Supervisor, Robert Green\n\n3. Verification\nThe dispatch supervisor verified the batch number and expiry date on each shipper carton. Visual inspection of the transport truck was performed to ensure clean conditions and functioning temperature controls before loading."
+  },
+  {
+    "doc_id": "STK-2026-013",
+    "title": "Rejected Material Return",
+    "module": "Inventory",
+    "submodule": "StockMove",
+    "version": "v1",
+    "status": "Approved",
+    "effective_date": "2026-05-20",
+    "content": "Stock Movement Record: STK-2026-013\nTransaction Type: Rejected Material Return | Date: 2026-05-20 | Status: Approved\nFrom Location: Quarantine Area | To Location: Waste Disposal Facility\n\n1. Transaction Overview\nThis record documents the stock movement and transfer of rejected/non-conforming materials from the quarantine storage area to the dedicated waste disposal facility for secure destruction.\n\n2. Material Details\n- Material: Amoxicillin Blend\n- Quantity Transferred: 80 kg (blend powder in double-lined drums)\n- Batch Reference: Amoxicillin Batch BATCH-219 (rejected under deviation DEV-2026-002)\n- Destination: Solid Waste Incineration Unit (Zone 4)\n- Disposal Reference: DS-2026-0142\n- Authorized by: Quality Assurance Director, Emily Davis\n\n3. Execution Notes\nThe transfer was performed under direct supervision of the QA inspector. The drums were locked, tagged with red 'Rejected for Destruction' labels, and transported to the incineration unit. A certificate of destruction will be attached to this record."
+  }
+]

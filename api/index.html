@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma DMS RAG Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #161c2d;
+            --bg-glass: rgba(22, 28, 45, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+
+            --accent-primary: #6366f1;
+            /* Indigo */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --accent-success: #10b981;
+            /* Emerald */
+            --accent-warning: #f59e0b;
+            /* Amber */
+            --accent-danger: #ef4444;
+            /* Red */
+
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-highlight: #c7d2fe;
+
+            --font-main: 'Outfit', sans-serif;
+            --font-code: 'Space Mono', monospace;
+
+            --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+        }
+
+        header {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a5b4fc, #6366f1, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo i {
+            -webkit-text-fill-color: var(--accent-primary);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.9);
+                opacity: 0.5;
+            }
+        }
+
+        .container {
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar Controls */
+        .sidebar {
+            background: var(--bg-glass);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-glow);
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-highlight);
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        select {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 15, 25, 0.4);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--accent-primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Main Workspace */
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .query-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .query-input {
+            flex: 1;
+            background: rgba(11, 15, 25, 0.8);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .query-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+            color: var(--text-main);
+            border: none;
+            padding: 0 1.75rem;
+            border-radius: 12px;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Results Display */
+        .result-container {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+        }
+
+        .answer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-glass);
+            padding-bottom: 0.75rem;
+        }
+
+        .answer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-highlight);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .governance-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .gov-approved {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .answer-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+
+        /* Citations section */
+        .citations-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .section-heading {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .citations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .citation-card {
+            background: rgba(22, 28, 45, 0.4);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .citation-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .citation-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .citation-id {
+            font-family: var(--font-code);
+            font-weight: bold;
+            color: var(--text-highlight);
+        }
+
+        .citation-doc {
+            color: var(--text-muted);
+        }
+
+        .citation-snippet {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            font-style: italic;
+            border-left: 2px solid var(--accent-primary);
+            padding-left: 0.75rem;
+        }
+
+        /* Refusal and Suggestions styled */
+        .refusal-alert {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .refusal-msg {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .refusal-msg i {
+            color: var(--accent-danger);
+            font-size: 1.2rem;
+        }
+
+        .suggestions-box {
+            background: rgba(11, 15, 25, 0.4);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .suggestions-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            font-weight: bold;
+        }
+
+        .suggestion-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--text-highlight);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .suggestion-badge:hover {
+            background: rgba(99, 102, 241, 0.25);
+        }
+
+        /* Loading Overlay */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            gap: 1.5rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            animation: pulseText 1.5s infinite;
+        }
+
+        @keyframes pulseText {
+            0% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Utility Footer / Stats */
+        .stats-footer {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item i {
+            color: var(--accent-primary);
+        }
+
+        /* Inline citations inside answer text styling */
+        .inline-citation {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            font-weight: bold;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--text-highlight);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            margin: 0 0.15rem;
+            vertical-align: super;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .inline-citation:hover {
+            background: rgba(99, 102, 241, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-prescription-bottle-medical"></i>
+            Pharma DMS RAG Assistant
+        </div>
+        <div class="status-badge">
+            <div class="status-dot"></div>
+            Governance Engine: ACTIVE
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar controls -->
+        <aside class="sidebar">
+            <div class="sidebar-title">
+                <i class="fa-solid fa-sliders"></i>
+                Governance & Filters
+            </div>
+
+            <div class="form-group">
+                <label for="module-select">Module</label>
+                <select id="module-select" onchange="updateSubmodules()">
+                    <option value="">All Modules</option>
+                    <option value="Production">Production</option>
+                    <option value="Quality">Quality</option>
+                    <option value="Inventory">Inventory</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="submodule-select">Submodule</label>
+                <select id="submodule-select">
+                    <option value="">All Submodules</option>
+                </select>
+            </div>
+
+            <div class="toggle-group">
+                <label for="historical-toggle">Allow Historical Docs</label>
+                <label class="switch">
+                    <input type="checkbox" id="historical-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-primary); margin-right: 0.2rem;"></i>
+                By default, the engine retrieves from <bold>Approved</bold> document statuses only, selecting the <bold>
+                    latest</bold> version of each document by effective date.
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <div class="query-card">
+                <div class="input-wrapper">
+                    <input type="text" id="query-input" class="query-input"
+                        placeholder="Ask a question about SOPs, MBRs, BMRs, or deviations..."
+                        onkeydown="if(event.key === 'Enter') submitQuery()">
+                    <button class="btn-submit" onclick="submitQuery()">
+                        Ask
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading-container">
+                <div class="spinner"></div>
+                <div class="loading-text">Vector similarity search + Governance checks in progress...</div>
+            </div>
+
+            <!-- Results -->
+            <div id="result" class="result-container">
+                <!-- Answer Section -->
+                <div class="answer-card" id="answer-card">
+                    <div class="answer-header">
+                        <div class="answer-title">
+                            <i class="fa-solid fa-robot"></i>
+                            Grounded Response
+                        </div>
+                        <div class="governance-badge-container">
+                            <span class="governance-tag gov-approved" id="gov-badge">Approved + Latest</span>
+                        </div>
+                    </div>
+                    <div class="answer-text" id="answer-text">
+                        Answer will display here.
+                    </div>
+
+                    <div class="stats-footer">
+                        <div class="stat-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Status: <span id="stat-status">Approved Only</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-code-branch"></i>
+                            Version Filter: <span id="stat-version">Latest Active</span>
+                        </div>
+                        <div class="stat-item" id="stat-latency-item">
+                            <i class="fa-solid fa-clock"></i>
+                            Timing: <span id="stat-latency">N/A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Refusal Alert (Fallback suggests) -->
+                <div class="refusal-alert" id="refusal-card" style="display: none;">
+                    <div class="refusal-msg">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span id="refusal-main-text">Insufficient evidence in approved documents.</span>
+                    </div>
+                    <div class="suggestions-box" id="suggestions-box" style="display: none;">
+                        <div class="suggestions-title">Found closely related matching documents:</div>
+                        <div id="suggestions-container">
+                            <!-- Badges will be generated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Citations Section -->
+                <div class="citations-section" id="citations-section">
+                    <div class="section-heading">
+                        <i class="fa-solid fa-quote-left"></i>
+                        Evidence Citations
+                    </div>
+                    <div class="citations-grid" id="citations-grid">
+                        <!-- Cards will render here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const submodules = {
+            "Production": ["MBR", "BMR", "SOP"],
+            "Quality": ["Deviation", "CAPA"],
+            "Inventory": ["GRN", "StockMove"]
+        };
+
+        function updateSubmodules() {
+            const moduleSelect = document.getElementById("module-select");
+            const submoduleSelect = document.getElementById("submodule-select");
+            const selectedModule = moduleSelect.value;
+
+            // Clear options
+            submoduleSelect.innerHTML = '<option value="">All Submodules</option>';
+
+            if (selectedModule && submodules[selectedModule]) {
+                submodules[selectedModule].forEach(sub => {
+                    const opt = document.createElement("option");
+                    opt.value = sub;
+                    opt.textContent = sub;
+                    submoduleSelect.appendChild(opt);
+                });
+            }
+        }
+
+        async function submitQuery() {
+            const queryInput = document.getElementById("query-input");
+            const query = queryInput.value.trim();
+            if (!query) return;
+
+            const module = document.getElementById("module-select").value || null;
+            const submodule = document.getElementById("submodule-select").value || null;
+            const allowHistorical = document.getElementById("historical-toggle").checked;
+
+            // Show loading, hide result
+            document.getElementById("loading").style.display = "flex";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("refusal-card").style.display = "none";
+            document.getElementById("answer-card").style.display = "block";
+            document.getElementById("citations-section").style.display = "block";
+
+            const startTime = performance.now();
+
+            try {
+                const response = await fetch("/query", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        module: module,
+                        submodule: submodule,
+                        allow_historical: allowHistorical
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server returned error response");
+                }
+
+                const data = await response.json();
+                const latency = ((performance.now() - startTime) / 1000).toFixed(2);
+
+                displayResults(data, latency, allowHistorical);
+
+            } catch (error) {
+                console.error(error);
+                alert("Failed to process request. Check API connection.");
+                document.getElementById("loading").style.display = "none";
+            }
+        }
+
+        function displayResults(data, latency, allowHistorical) {
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("result").style.display = "flex";
+
+            // Set stats
+            document.getElementById("stat-latency").textContent = `${latency}s`;
+            document.getElementById("stat-version").textContent = allowHistorical ? "Historical Allowed" : "Latest Active Only";
+
+            // If refused
+            if (data.refused) {
+                document.getElementById("answer-card").style.display = "none";
+                document.getElementById("citations-section").style.display = "none";
+                document.getElementById("refusal-card").style.display = "flex";
+
+                // Parse suggestions if any
+                const match = data.answer.match(/You might want to refer to: (.*)/);
+                if (match && match[1]) {
+                    document.getElementById("refusal-main-text").textContent = "Insufficient evidence in approved documents.";
+                    document.getElementById("suggestions-box").style.display = "block";
+
+                    const suggestionsList = match[1].split(", ");
+                    const container = document.getElementById("suggestions-container");
+                    container.innerHTML = "";
+
+                    suggestionsList.forEach(sug => {
+                        const badge = document.createElement("span");
+                        badge.className = "suggestion-badge";
+                        badge.innerHTML = `<i class="fa-solid fa-file-contract"></i> ${sug}`;
+                        badge.onclick = () => {
+                            document.getElementById("query-input").value = `Tell me about ${sug}`;
+                            submitQuery();
+                        };
+                        container.appendChild(badge);
+                    });
+                } else {
+                    document.getElementById("refusal-main-text").textContent = data.answer;
+                    document.getElementById("suggestions-box").style.display = "none";
+                }
+                return;
+            }
+
+            // If query succeeded
+            document.getElementById("answer-card").style.display = "block";
+            document.getElementById("citations-section").style.display = "block";
+            document.getElementById("refusal-card").style.display = "none";
+
+            // Format answer with inline citation tags
+            let answerHtml = data.answer;
+            // Replace chunk ids with pretty badges
+            answerHtml = answerHtml.replace(/\[([A-Za-z0-9\-]+\#c\d+)\]/g, (match, chunkId) => {
+                return `<span class="inline-citation" onclick="scrollToCitation('${chunkId}')">${chunkId}</span>`;
+            });
+            document.getElementById("answer-text").innerHTML = answerHtml;
+
+            // Render citations grid
+            const grid = document.getElementById("citations-grid");
+            grid.innerHTML = "";
+
+            if (data.citations && data.citations.length > 0) {
+                document.getElementById("citations-section").style.display = "block";
+                data.citations.forEach(c => {
+                    const card = document.createElement("div");
+                    card.className = "citation-card";
+                    card.id = `cit-card-${c.chunk_id}`;
+                    
+                    const snippetId = `snippet-${c.chunk_id.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                    const isLong = c.snippet.length > 250;
+                    
+                    let snippetHtml = "";
+                    if (isLong) {
+                        const shortText = c.snippet.substring(0, 220) + "...";
+                        snippetHtml = `
+                            <div class="citation-snippet" id="${snippetId}-short">
+                                "${shortText}" 
+                                <span style="color: var(--accent-primary); cursor: pointer; font-weight: 600; font-style: normal; margin-left: 0.5rem; white-space: nowrap;" onclick="toggleSnippet('${snippetId}')">Show More <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></span>
+                            </div>
+                            <div class="citation-snippet" id="${snippetId}-full" style="display: none;">
+                                "${c.snippet}" 
+                                <span style="color: var(--accent-primary); cursor: pointer; font-weight: 600; font-style: normal; margin-left: 0.5rem; white-space: nowrap;" onclick="toggleSnippet('${snippetId}')">Show Less <i class="fa-solid fa-chevron-up" style="font-size: 0.8rem;"></i></span>
+                            </div>
+                        `;
+                    } else {
+                        snippetHtml = `<div class="citation-snippet">"${c.snippet}"</div>`;
+                    }
+                    
+                    card.innerHTML = `
+                        <div class="citation-header">
+                            <span class="citation-id"><i class="fa-solid fa-bookmark"></i> ${c.chunk_id}</span>
+                            <span class="citation-doc"><i class="fa-solid fa-file-lines"></i> Doc: ${c.doc_id}</span>
+                        </div>
+                        ${snippetHtml}
+                    `;
+                    grid.appendChild(card);
+                });
+            } else {
+                document.getElementById("citations-section").style.display = "none";
+            }
+        }
+
+        function toggleSnippet(snippetId) {
+            const shortEl = document.getElementById(`${snippetId}-short`);
+            const fullEl = document.getElementById(`${snippetId}-full`);
+            if (shortEl && fullEl) {
+                if (shortEl.style.display === "none") {
+                    shortEl.style.display = "block";
+                    fullEl.style.display = "none";
+                } else {
+                    shortEl.style.display = "none";
+                    fullEl.style.display = "block";
+                }
+            }
+        }
+
+        function scrollToCitation(chunkId) {
+            const card = document.getElementById(`cit-card-${chunkId}`);
+            if (card) {
+                // Expand if it's currently collapsed/truncated
+                const snippetId = `snippet-${chunkId.replace(/[^a-zA-Z0-9]/g, '-')}`;
+                const shortEl = document.getElementById(`${snippetId}-short`);
+                const fullEl = document.getElementById(`${snippetId}-full`);
+                if (shortEl && fullEl && shortEl.style.display !== "none") {
+                    toggleSnippet(snippetId);
+                }
+                
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                // Briefly flash the card
+                card.style.borderColor = 'var(--accent-primary)';
+                card.style.boxShadow = '0 0 15px rgba(99, 102, 241, 0.4)';
+                setTimeout(() => {
+                    card.style.borderColor = 'var(--border-glass)';
+                    card.style.boxShadow = 'none';
+                }, 1500);
+            }
+        }
+
+        // Init dropdowns
+        updateSubmodules();
+    </script>
+</body>
+
+</html>

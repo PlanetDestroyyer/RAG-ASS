@@ -1,0 +1,252 @@
+[
+  {
+    "id": "Q001",
+    "question": "What is the mesh size used in Step 1 (Sifting) in the active approved Paracetamol 500mg MBR?",
+    "module": "Production",
+    "submodule": "MBR",
+    "gold_doc_id": "MBR-PRD-001",
+    "expected_answer_keywords": ["40 mesh", "40"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q002",
+    "question": "What is the impeller speed and chopper speed for granulation of Paracetamol in the active approved MBR?",
+    "module": "Production",
+    "submodule": "MBR",
+    "gold_doc_id": "MBR-PRD-001",
+    "expected_answer_keywords": ["150 RPM", "1500 RPM"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q003",
+    "question": "What is the in-process limit for loss on drying (LOD) after granulation in the active approved Paracetamol MBR?",
+    "module": "Production",
+    "submodule": "MBR",
+    "gold_doc_id": "MBR-PRD-001",
+    "expected_answer_keywords": ["2.0%", "2%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q004",
+    "question": "What is the blending time and rotation speed in the double cone blender for the active Amoxicillin 250mg MBR?",
+    "module": "Production",
+    "submodule": "MBR",
+    "gold_doc_id": "MBR-PRD-002",
+    "expected_answer_keywords": ["20 minutes", "18 RPM"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q005",
+    "question": "What is the recorded LOD after granulation for Paracetamol Batch 220 in the executed BMR?",
+    "module": "Production",
+    "submodule": "BMR",
+    "gold_doc_id": "BMR-PRD-BATCH-220",
+    "expected_answer_keywords": ["1.8%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q006",
+    "question": "What is the current blend uniformity assay value for Amoxicillin Batch 221 in the BMR?",
+    "module": "Production",
+    "submodule": "BMR",
+    "gold_doc_id": "BMR-PRD-BATCH-221",
+    "expected_answer_keywords": [],
+    "should_refuse": true,
+    "allow_historical": false
+  },
+  {
+    "id": "Q007",
+    "question": "What is the required torque value for mounting the chopper in the active Rapid Mixer Granulator (RMG) setup SOP?",
+    "module": "Production",
+    "submodule": "SOP",
+    "gold_doc_id": "SOP-PRD-014",
+    "expected_answer_keywords": ["45 Nm", "45"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q008",
+    "question": "How long should the Rapid Mixer Granulator run empty to check integrity under the active setup SOP?",
+    "module": "Production",
+    "submodule": "SOP",
+    "gold_doc_id": "SOP-PRD-014",
+    "expected_answer_keywords": ["2 minutes", "2 mins"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q009",
+    "question": "What are the tablet hardness limits checked during tablet compression under the active SOP?",
+    "module": "Production",
+    "submodule": "SOP",
+    "gold_doc_id": "SOP-PRD-020",
+    "expected_answer_keywords": ["8-12 kp", "8 to 12"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q010",
+    "question": "What relative humidity limit is required for effervescent tablets under the active line clearance SOP?",
+    "module": "Production",
+    "submodule": "SOP",
+    "gold_doc_id": "SOP-PRD-031",
+    "expected_answer_keywords": ["below 45%", "45%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q011",
+    "question": "Why did the average tablet hardness drop in Deviation DEV-2026-001?",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "gold_doc_id": "DEV-2026-001",
+    "expected_answer_keywords": ["dwell time", "compression speed", "30 rpm"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q012",
+    "question": "What was the relative standard deviation (RSD) limit exceeded in Deviation DEV-2026-002?",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "gold_doc_id": "DEV-2026-002",
+    "expected_answer_keywords": ["7.2%", "5.0%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q013",
+    "question": "What temperature was reached during drying in FBD in the temperature excursion deviation report DEV-2026-003?",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "gold_doc_id": "DEV-2026-003",
+    "expected_answer_keywords": [],
+    "should_refuse": true,
+    "allow_historical": false
+  },
+  {
+    "id": "Q014",
+    "question": "What training action is planned for operators in CAPA-2026-001 to address the hardness OOS?",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "gold_doc_id": "CAPA-2026-001",
+    "expected_answer_keywords": ["dwell time", "operators", "compression speed"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q015",
+    "question": "What loader restriction weight is planned in CAPA-2026-002 for the double cone blender?",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "gold_doc_id": "CAPA-2026-002",
+    "expected_answer_keywords": ["80kg", "80%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q016",
+    "question": "What is the friability of the quarantined tablets mentioned in deviation DEV-2026-001?",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "gold_doc_id": "DEV-2026-001",
+    "expected_answer_keywords": ["1.4%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q017",
+    "question": "Why did the blend uniformity test fail in deviation report DEV-2026-002?",
+    "module": "Quality",
+    "submodule": "Deviation",
+    "gold_doc_id": "DEV-2026-002",
+    "expected_answer_keywords": ["overloaded", "110%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q018",
+    "question": "Which SOP will be revised to list compression speed limits and compaction forces under CAPA-2026-001?",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "gold_doc_id": "CAPA-2026-001",
+    "expected_answer_keywords": ["SOP-PRD-020"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q019",
+    "question": "What level sensor will be installed to prevent overloading in CAPA-2026-002?",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "gold_doc_id": "CAPA-2026-002",
+    "expected_answer_keywords": ["level sensor", "blender bowl"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q020",
+    "question": "What are the actions for carbon emissions under non-existent CAPA-2026-003?",
+    "module": "Quality",
+    "submodule": "CAPA",
+    "gold_doc_id": "CAPA-2026-003",
+    "expected_answer_keywords": [],
+    "should_refuse": true,
+    "allow_historical": false
+  },
+  {
+    "id": "Q021",
+    "question": "What was the assay value for the incoming Paracetamol API lot GRN-2026-045?",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "gold_doc_id": "GRN-2026-045",
+    "expected_answer_keywords": ["99.8%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q022",
+    "question": "What was the loss on drying (LOD) check value for excipient MCC under GRN-2026-046?",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "gold_doc_id": "GRN-2026-046",
+    "expected_answer_keywords": ["4.1%"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q023",
+    "question": "What is the initial assay value of incoming Amoxicillin Trihydrate API under GRN-2026-047?",
+    "module": "Inventory",
+    "submodule": "GRN",
+    "gold_doc_id": "GRN-2026-047",
+    "expected_answer_keywords": [],
+    "should_refuse": true,
+    "allow_historical": false
+  },
+  {
+    "id": "Q024",
+    "question": "Which lot of Paracetamol API was issued to production under stock movement record STK-2026-011?",
+    "module": "Inventory",
+    "submodule": "StockMove",
+    "gold_doc_id": "STK-2026-011",
+    "expected_answer_keywords": ["GRN-2026-045"],
+    "should_refuse": false,
+    "allow_historical": false
+  },
+  {
+    "id": "Q025",
+    "question": "Which document authorized the return of rejected Aspirin Blend under stock movement STK-2026-099?",
+    "module": "Inventory",
+    "submodule": "StockMove",
+    "gold_doc_id": "STK-2026-099",
+    "expected_answer_keywords": [],
+    "should_refuse": true,
+    "allow_historical": false
+  }
+]

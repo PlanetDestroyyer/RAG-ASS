@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+psycopg2-binary
+pgvector
+sentence-transformers
+google-generativeai
+python-dotenv
+numpy

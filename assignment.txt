@@ -1,0 +1,229 @@
+# **Pharma DMS RAG Assistant – L2**
+
+## **Objective**
+
+Design a **Retrieval-Augmented Generation (RAG)** assistant that connects to a **Pharma DMS database** (documents + metadata) and answers user queries with **high accuracy**, **evidence-backed citations**, and **basic governance controls** (Approved + latest).
+
+This is a simplified simulation of a document Q&A system for regulated pharma operations.
+
+---
+
+## **Experience Level**
+
+Fresher / Entry-level (0–1 year).
+
+Expected: basic backend development + ability to integrate DB + basic understanding of embeddings/RAG.
+
+---
+
+## **Assignment Specs**
+
+### **Core Models →**
+
+1. **Documents** – DMS records such as SOPs, MBR templates, deviation reports, CAPA records.
+2. **Chunks** – Small text segments extracted from documents for indexing and retrieval.
+3. **Query Logs** – Audit-lite log of queries, retrieved documents, and citations.
+
+### **Modules →**
+
+1. **Production** 
+2. **Quality**
+3. **Inventory**
+
+### **Submodules →**
+
+**Production**
+
+- P1: **MBR (Master Batch Record)**
+- P2: **BMR (Batch Manufacturing Record)**
+- P2: **Production SOPs**
+
+**Quality**
+
+- Q1: **Deviations**
+- Q2: **CAPA**
+
+**Inventory**
+
+- I1: **GRN / Incoming Materials**
+- I2: **Stock Movements**
+
+---
+
+## **Goal →**
+
+Create a system that:
+
+- Accepts a natural language query
+- Retrieves relevant DMS content using **module/submodule filters**
+- Generates an answer **only from retrieved evidence**
+- Returns **citations** (doc_id + chunk_id + snippet)
+- Enforces **Approved + latest** governance by default
+- Refuses gracefully when evidence is insufficient
+
+---
+
+## **Compliances →**
+
+1. **Approved-first rule**: By default, use only **Approved** documents.
+2. **Latest-first rule**: Prefer the **latest effective version** unless user requests historical.
+3. **No hallucination rule**: The final answer must be grounded in the cited chunks. If not, refuse.
+4. **Audit-lite logging**: Store query + top retrieved documents + timestamp.
+
+---
+
+## **Flow →**
+
+- Documents exist in a DMS database with metadata (module, version, status, effective date).
+- Candidate builds an ingestion/indexing routine that:
+    - Loads documents
+    - Chunks and embeds text
+    - Stores embeddings in a vector index
+- A query request:
+    1. Receives query + optional filters (module/submodule/status/latest)
+    2. Retrieves top-K relevant chunks
+    3. Generates an answer from retrieved chunks
+    4. Returns answer + citations + applied filters
+    5. Writes an entry into Query Logs
+
+---
+
+## **Reliability Constraints →**
+
+- If no approved/latest relevant evidence is found, the system must:
+    - Refuse or qualify (e.g., “Insufficient evidence in approved documents”)
+    - Provide the top 2–3 closest documents found (titles/doc_ids)
+
+---
+
+## **Test Cases →**
+
+You are expected to create a **small simulated dataset** and test your logic.
+
+### **Simulated Data Expectations**
+
+- Total docs: **15–30 documents**
+- Balanced across modules/submodules:
+    - Production: MBR + SOP docs
+    - Quality: Deviation + CAPA docs
+    - Inventory: GRN + Stock movement docs
+
+### **Question Bank**
+
+- **25 questions total**
+    - Production: 10
+    - Quality: 10
+    - Inventory: 5
+- Include:
+    - 5 questions that test Approved/latest filtering
+    - 5 questions that must refuse (insufficient evidence)
+
+Your solution should support:
+
+- Evidence-based answering with citations
+- Module/submodule filtering
+- Version/status governance
+- Refusal when evidence is weak
+- Basic evaluation metrics report
+
+---
+
+## **Tech Stack**
+
+Choose any practical stack. Recommended options:
+
+- **Framework**: FastAPI / Flask (Python) (preferred for fresher)
+- **Database**: PostgreSQL (for metadata + logs)
+- **Vector Index**: FAISS or pgvector (either is fine)
+- **Background Task (Optional)**: simple cron/script for ingestion
+- **Tests**: optional unit tests for retrieval + governance
+
+---
+
+## **Acceptance Criteria**
+
+1. This is a **RAG + Governance** problem. Your solution must reflect that in logic and structure.
+2. Must implement:
+    - Document ingestion → chunking → embedding → indexing
+    - Query endpoint → retrieval → grounded answer
+3. Must return **citations** with doc_id/chunk_id/snippet.
+4. Must enforce **Approved + latest** by default.
+5. Must refuse/qualify if evidence is missing.
+6. Code must be hosted on GitHub with README containing:
+    - Setup & run instructions
+    - How ingestion works
+    - How retrieval works
+    - Assumptions
+    - Example queries and outputs (screenshots/logs encouraged)
+    - How evaluation was done + results (top 4 metrics)
+
+---
+
+## **Benchmark Parameters**
+
+Report these 4 metrics on your 25-question evaluation set:
+
+1. **Answer Accuracy (AA)**
+    
+    % of questions answered correctly (rubric: 0 / 0.5 / 1).
+    
+2. **Hallucination Rate (HR)**
+    
+    % of answers with at least one claim not supported by citations.
+    
+3. **Retrieval Recall@5 (R@5)**
+    
+    % of questions where the gold document appears in top-5 retrieved docs.
+    
+4. **Citation Precision (CP)**
+    
+    % of questions where citations directly support the answer.
+    
+
+---
+
+## **Attention →**
+
+- Keep it minimal and clean. We are evaluating:
+    - correctness
+    - grounding/citations
+    - governance handling (Approved/latest)
+    - clarity of README and approach
+
+**Bonus points →**
+
+- Simple seed data generator
+- Simple unit tests for governance logic
+- Helpful logs: retrieval top-k, chosen doc version, refusal reason
+
+---
+
+## Templates & Schemas
+
+MBR_Template_Production_L2_v1.pdf
+
+Pharma_DMS_RAG_L2_Schemas_v1.pdf
+
+BMR_Template_Production_L2_v1.pdf
+
+## **Time Estimate**
+
+This is purely for reference. Don’t sweat!
+
+| **Task** | **Estimated Time** |
+| --- | --- |
+| Schema design (Documents, Chunks, Logs) + DB setup | 45 minutes |
+| Prepare sample docs + metadata (15–30 docs) | 60 minutes |
+| Chunking + embedding + vector index setup | 75 minutes |
+| Build query endpoint (retrieve + answer + citations) | 90 minutes |
+| Governance rules (Approved/latest + historical override) | 45 minutes |
+| Create 25-question evaluation set + gold mapping | 60 minutes |
+| Compute and report top 4 metrics | 45 minutes |
+| README + screenshots/log examples | 45 minutes |
+| **Total Estimated Time** | **8 to 9 hours** |
+
+---
+
+## Disclaimer
+
+*This assignment is purely for evaluation purposes and will not be used for ongoing or future works.*
